@@ -36,7 +36,7 @@ func (s *server) authMiddleware(next http.Handler) http.Handler {
 		if err != nil {
 			s.logger.Error("validating password",
 				slog.String("user", username),
-				slog.String("error", err.Error()),
+				slog.Any("error", err),
 			)
 			http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 			return
@@ -56,7 +56,7 @@ func (s *server) validatePassword(password, stored string) (bool, error) {
 		return false, nil
 	}
 	if err != nil {
-		s.logger.Error("validating password", slog.String("error", err.Error()))
+		s.logger.Error("validating password", slog.Any("error", err))
 		return false, err
 	}
 	return true, nil

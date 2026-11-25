@@ -111,7 +111,7 @@ func (s *Store) Lookup(_ context.Context, short string) (string, error) {
 	if err != nil {
 		s.logger.Error("failed to read short code file",
 			slog.String("path", shortcodeFilepath),
-			slog.String("error", err.Error()),
+			slog.Any("error", err),
 		)
 		return "", err
 	}
