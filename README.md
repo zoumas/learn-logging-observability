@@ -65,7 +65,7 @@ line, not text from the course.
 - [x] 1. Observability
 - [x] 2. Logging
 - [x] 3. Structured Logging
-- [ ] 4. Log Strategies
+- [x] 4. Log Strategies
 - [ ] 5. Logging Errors
 - [ ] 6. Logging Context
 - [ ] 7. Log Storage
